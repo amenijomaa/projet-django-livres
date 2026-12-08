@@ -1,3 +1,4 @@
+from datetime import date
 from django import forms
 from .models import Author, Book, Reader
 
@@ -14,6 +15,14 @@ class BookForm(forms.ModelForm):
         model = Book
         fields = ["title", "year", "author"]
         labels = {"title": "Titre", "year": "Année de publication", "author": "Auteur"}
+
+
+    def clean_year(self):
+        year = self.cleaned_data["year"]
+        if year > date.today().year:
+            raise forms.ValidationError("L'année ne peut pas être dans le futur.")
+        return year
+
 
 
 class ReaderForm(forms.ModelForm):
